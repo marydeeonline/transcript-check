@@ -51,10 +51,10 @@ Roadmap "done when": pasted text appears as numbered lines, blank lines are igno
   - serves only files inside the project's public folder (no path traversal, e.g. `/../.env` is refused);
   - listens on `127.0.0.1` only, not the whole network;
   - serves `.js` files with a JavaScript MIME type (required for modules);
-  - logs no request bodies (there are none yet, but this sets the pattern for Feature 11).
-  `specs/tech-stack.md` must be updated to say "run one command" instead of "open the file".
+  - logs no request bodies (there are none yet, but this sets the pattern for Feature 12).
+  `specs/tech-stack.md` has been updated to match.
 - **C7. Safe rendering.** Transcript text is put on the page only as plain text (`textContent` or text nodes), never through `innerHTML` or similar. A transcript containing `<script>` or `<img onerror=…>` must be shown literally and never run.
-- **C8. Output shape for later features.** The splitter returns an array of objects, not plain strings, so Features 2, 3 and 7 can extend it without breaking it:
+- **C8. Output shape for later features.** The splitter returns an array of objects, not plain strings, so Features 2, 3 and 8 can extend it without breaking it:
   ```
   Line {
     index   // 0-based position in the shown list (matches Flag.lineIndex)

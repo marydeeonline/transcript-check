@@ -7,7 +7,7 @@ Requirements: [requirements.md](requirements.md) · Validation: [validation.md](
 
 Build the smallest working page, in a structure that later features slot into without rework:
 
-- **Logic apart from display.** A pure `splitLines(text)` function in its own module returns `Line` objects. The page module calls it and renders the result. The rule modules in Features 3–6 will follow the same pattern: pure function in, data out.
+- **Logic apart from display.** A pure `splitLines(text)` function in its own module returns `Line` objects. The page module calls it and renders the result. The rule modules in Features 3–7 will follow the same pattern: pure function in, data out.
 - **One command to run.** A tiny Node server (built-in `http` only) serves the `public/` folder on `127.0.0.1`. This replaces "open the file", which can't work with ES modules (see requirements C6).
 - **Two layers of checking.** `node --test` covers the logic. A no-dependency script drives headless Chrome to check the real page end to end. Claude can run both.
 
@@ -35,7 +35,7 @@ scripts/
 ## Tasks, in order
 
 0. **Prerequisite (Mary):** install Node.js 22+ LTS from nodejs.org, then confirm `node --version` works in the terminal.
-1. **Update the constitution.** In `specs/tech-stack.md`, replace "Open the file and it works" with "run one command to start a local server". Note Node 22+, and that the server listens only on 127.0.0.1. Commit separately so the change is visible.
+1. ~~**Update the constitution.**~~ Done in the constitution update commit: `specs/tech-stack.md` now describes the local server, Node 22+ and `127.0.0.1`.
 2. **Project skeleton.** `package.json` with `"type": "module"`, the three scripts, no dependencies, and an `engines` field for Node 22+.
 3. **Tests first for `splitLines`.** Write `test/lines.test.js` covering every case in validation.md §1, and watch them fail.
 4. **Implement `public/js/lines.js`** until the tests pass.
@@ -51,4 +51,4 @@ scripts/
 
 - **Chrome path.** The check script looks for Chrome at the standard macOS location and lets you override it with a `CHROME_PATH` environment variable. If Chrome is missing, it fails with a clear message rather than skipping silently.
 - **Feature 2 compatibility.** `Line` objects (not strings) leave room to add `timestamp` and `speaker`, or to group lines into turns, without changing the display contract.
-- **Constitution drift.** The tech-stack change in Task 1 is the only change to the constitution. It's made on this branch so the review covers it.
+- **Constitution changes.** The constitution was updated on this branch (local server, final-sound errors, accented speech, countable success measures, roadmap renumbered to 19 features), so the PR review covers it.
