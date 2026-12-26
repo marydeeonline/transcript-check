@@ -1,4 +1,4 @@
-# Tech Stack — Transcript Check
+# Tech Stack — Skreeve
 
 Aim: the simplest stack that works, suited to building one small feature at a time with Claude Code.
 

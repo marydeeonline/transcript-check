@@ -59,7 +59,7 @@ export function startServer(port = PORT) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   startServer().then(
-    (server) => console.log(`Transcript Check is running at http://${HOST}:${server.address().port}/`),
+    (server) => console.log(`Skreeve is running at http://${HOST}:${server.address().port}/`),
     (err) => {
       if (err.code === 'EADDRINUSE') {
         console.error(`Port ${PORT} is already in use. Close the other program using it, then try again.`);

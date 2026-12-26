@@ -1,8 +1,8 @@
-# Mission — Transcript Check
+# Mission — Skreeve
 
 ## One line
 
-Transcript Check shows the reader of an AI-generated meeting transcript which lines are most likely to be wrong, explains why, and tells them where to check.
+Skreeve shows the reader of an AI-generated meeting transcript which lines are most likely to be wrong, explains why, and tells them where to check.
 
 ## Who it's for
 
