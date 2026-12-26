@@ -1,8 +1,8 @@
-# Mission — Transcript Check
+# Mission — Skreeve
 
 ## One line
 
-Transcript Check shows the reader of an AI-generated meeting transcript which lines are most likely to be wrong, explains why, and tells them where to check.
+Skreeve shows the reader of an AI-generated meeting transcript which lines are most likely to be wrong, explains why, and tells them where to check.
 
 ## Who it's for
 
@@ -19,12 +19,18 @@ AI transcribers make errors that still read as perfectly plausible text. Those e
 The errors that matter most, in priority order:
 
 1. **Numbers misheard.** Figures, dates, quantities ("fifteen" vs "fifty", "the 13th" vs "the 30th").
-2. **Final sounds and negation.** Especially *can* / *can't*, where the wrong version reverses the meaning and still reads naturally.
+2. **Final sounds.** Short word endings are easily swallowed or misheard, and the wrong version still reads naturally:
+   - **Negation:** *can* / *can't*. The wrong version reverses the meaning.
+   - **Tense (dropped *-ed*):** "we approve" / "we approved". The wrong version changes whether something has happened. This is as dangerous as negation.
+   - ***-teen* / *-ty*:** "fifteen" / "fifty". These overlap with numbers (item 1).
+   - **Plurals (dropped *-s*):** "the contract" / "the contracts".
 3. **Word boundaries.** The transcriber joins or splits words, e.g. "in the leaves" → "interleaved".
 4. **Names.** People, products, organisations.
 5. **Phrases that don't fit the context.**
 
-Numbers and negation come first because they **don't look wrong**.
+Numbers, negation and tense come first because they **don't look wrong**, and they change decisions: how much, whether, and whether it has already happened.
+
+**Accented and non-native speech.** AI transcribers make more of these errors on accented and non-native speech. So the speakers most often misrecorded are often international colleagues, whose words end up in the record wrong more often than anyone else's.
 
 ## What the product does
 
@@ -34,7 +40,7 @@ The user pastes a transcript and sees a list of high-stakes lines. For each flag
 - **Where to check**: the timestamp and the speaker, when the transcript includes them (e.g. "Check the recording at 00:14:32, or ask Sarah.")
 - **A possible alternative reading, only for some error types:**
   - **Word-boundary and context errors:** a hedged alternative (e.g. "Possibly *in the leaves*?"), because the reader may not think of it on their own.
-  - **Numbers and plain negatives:** a reason only. The tool can't guess what number was actually said, and it won't pretend to.
+  - **Numbers, plain negatives, tense and plurals:** a reason only. The tool can't guess what was actually said, and it won't pretend to. The reason may name the sound-alike pair (e.g. "*fifteen* and *fifty* sound alike", "*approve* and *approved* sound alike") so the reader knows what to listen for, but it never says which one was said.
 
 ## Principles
 
@@ -54,7 +60,26 @@ The user pastes a transcript and sees a list of high-stakes lines. For each flag
 
 ## What success looks like
 
-- A reader can paste a transcript and, within seconds, see every line that contains a number or a negative, with a reason for each.
-- Where timestamps and speakers exist, every flag tells the reader exactly where to look and who to ask.
-- A reader who used the tool catches errors they would otherwise have passed on as fact.
-- No transcript text is sent anywhere without the user's explicit agreement.
+**All targets below are provisional until we have real benchmark transcripts.** The numbers are working targets for now. Review and confirm them once the benchmark exists.
+
+Each measure can be counted or tested. Measures 1–5 are checked by automated tests. Measures 6–8 are measured against the benchmark set described below.
+
+**Automated (must always pass)**
+
+1. **Speed.** For a 5,000-line transcript (about a 2-hour meeting), the rule-based check shows its results in under 2 seconds on a normal laptop.
+2. **Coverage.** In the test transcripts, 100% of lines that contain a figure, number word, date, negative or listed decision verb are flagged. 0 flags are raised by timestamps alone.
+3. **Explains, never corrects.** 100% of flags have a non-empty, plain-language reason. 0 alternatives appear on number, negation, tense or plural flags.
+4. **Where to check.** On lines that have a timestamp and/or speaker, 100% of flags name them in the "where to check" pointer.
+5. **Privacy.** With the AI check off, the page makes 0 network requests apart from loading itself. With it on, 0 requests are made before the user agrees.
+
+**Benchmark (measured as features ship)**
+
+The benchmark is a set of at least 20 real transcripts whose errors have been verified against the recording. It includes accented and non-native speakers.
+
+6. **Catch rate.** At least 90% of the known number, negation and tense errors are on a flagged line.
+7. **Fair to every speaker.** The catch rate for accented and non-native speakers is reported separately, and it is no lower than for other speakers.
+8. **Not too noisy.** In "Numbers, negatives and tense only" mode, no more than 1 line in 4 is flagged in a typical meeting.
+
+**With readers**
+
+9. **Readers catch more.** Given a transcript with 10 known high-stakes errors, readers using the tool find more of them than readers without it. Tested with at least 5 readers in each group before deployment.
