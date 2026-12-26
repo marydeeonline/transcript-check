@@ -73,6 +73,7 @@ button:focus-visible {
 
 #results li {
   padding: 0.125rem 0;
+  white-space: pre-wrap; /* show repeated spaces exactly as pasted, still wrap */
 }
 
 #results li,

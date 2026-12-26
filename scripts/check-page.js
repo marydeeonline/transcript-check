@@ -405,6 +405,17 @@ function scenarios({ cdp, page, origin, consoleErrors, requests }) {
       },
     },
     {
+      id: '3.16',
+      name: 'Repeated spaces inside a line are displayed exactly as pasted',
+      async run() {
+        const pasted = ['Anna Kowalska   0:03', 'Tomasz:  we  agreed   fifteen    thousand'];
+        await pasteAndCheck(pasted.join('\n'));
+        // innerText is the text as displayed, after the browser's whitespace handling.
+        const shown = await evaluate(`[...document.querySelectorAll('#results li')].map((li) => li.innerText)`);
+        sameList(shown, pasted, 'displayed lines');
+      },
+    },
+    {
       id: '3.12',
       name: 'No network requests other than to the local server, across all scenarios',
       async run() {

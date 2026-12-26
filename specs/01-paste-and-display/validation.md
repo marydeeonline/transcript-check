@@ -66,6 +66,7 @@ The script starts the server, opens the page in headless Chrome, and for each sc
 | 3.13 | Viewport 320px wide with a very long line | No horizontal page scroll | R18 |
 | 3.14 | Windows line-ending sample | Same result as the Unix version | R6 |
 | 3.15 | Results | No flags or highlights anywhere | R5 |
+| 3.16 | Paste `Anna Kowalska   0:03` (three spaces) and a line with several runs of spaces, then Check | Displayed text (as rendered, not just stored) keeps every space | R9 |
 
 ## 4. Manual check (about 2 minutes, Mary)
 
