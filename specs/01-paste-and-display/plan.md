@@ -51,4 +51,4 @@ scripts/
 
 - **Chrome path.** The check script looks for Chrome at the standard macOS location and lets you override it with a `CHROME_PATH` environment variable. If Chrome is missing, it fails with a clear message rather than skipping silently.
 - **Feature 2 compatibility.** `Line` objects (not strings) leave room to add `timestamp` and `speaker`, or to group lines into turns, without changing the display contract.
-- **Constitution changes.** The constitution was updated on this branch (local server, final-sound errors, accented speech, countable success measures, roadmap renumbered to 19 features), so the PR review covers it.
+- **Constitution changes.** The constitution was updated on this branch (local server, final-sound errors, accented speech, countable success measures, roadmap renumbered to 19 features), and again on 2026-12-26 (one server for page and AI endpoint, success targets provisional, Feature 4 flags *can* too). The PR review covers both.

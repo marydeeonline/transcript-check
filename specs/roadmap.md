@@ -23,7 +23,9 @@ Numbers in the *-teen* / *-ty* range (13–19 and 30–90, as words or figures, 
 
 ### 4. Flag negatives
 Flag lines containing negation (*not, no, never, can't, won't, didn't, isn't*…), with a reason explaining how mishearing could reverse the meaning. Reason only.
-**Done when:** *can't* / *cannot* / *can not* are all caught, and tests cover common contractions.
+Also flag the positive *can*, because a misheard *can't* is transcribed as *can* and reads naturally. The reason says that *can* and *can't* sound alike.
+**Open question for the Feature 4 spec:** how to keep the noise down. *Can* is very common, so flagging every one could break the mission's "high-stakes over high-volume" principle and the noise target.
+**Done when:** *can't* / *cannot* / *can not* are all caught, plain *can* is caught too, and tests cover common contractions.
 
 ### 5. Flag tense on decision verbs
 Flag lines containing a verb from a short list of decision and status verbs (e.g. *approve, agree, sign, decide, confirm, cancel, complete, launch, deliver, finish, receive, pay*) in either its base or *-ed* form. The reason explains that a dropped or added *-ed* changes whether something has happened, e.g. "*Approve* and *approved* sound alike, especially before *the* or *to*. Check whether this has already happened." Reason only. Rules handle this because a fixed list of high-stakes verbs is predictable and testable. Tense errors on other verbs are left to the AI (Feature 16).
@@ -62,7 +64,7 @@ A button that copies the flagged lines (timestamp, speaker, excerpt, reason) as 
 ## Phase 3: AI-assisted checks (opt-in)
 
 ### 12. Local AI server
-Add one endpoint to the local server that takes transcript text and returns flags in the shared format. The API key comes from an environment variable. No user interface changes yet.
+Add one endpoint to the same local server that already serves the page (one server for both, not a separate service). It takes transcript text and returns flags in the shared format. The API key comes from an environment variable. No user interface changes yet.
 **Done when:** the endpoint works when called from a test script, and fails clearly if the key is missing.
 
 ### 13. Opt-in consent

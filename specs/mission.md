@@ -60,6 +60,8 @@ The user pastes a transcript and sees a list of high-stakes lines. For each flag
 
 ## What success looks like
 
+**All targets below are provisional until we have real benchmark transcripts.** The numbers are working targets for now. Review and confirm them once the benchmark exists.
+
 Each measure can be counted or tested. Measures 1–5 are checked by automated tests. Measures 6–8 are measured against the benchmark set described below.
 
 **Automated (must always pass)**
@@ -76,7 +78,7 @@ The benchmark is a set of at least 20 real transcripts whose errors have been ve
 
 6. **Catch rate.** At least 90% of the known number, negation and tense errors are on a flagged line.
 7. **Fair to every speaker.** The catch rate for accented and non-native speakers is reported separately, and it is no lower than for other speakers.
-8. **Not too noisy.** In "Numbers, negatives and tense only" mode, no more than 1 line in 4 is flagged in a typical meeting. *(Proposed target: confirm once the benchmark exists.)*
+8. **Not too noisy.** In "Numbers, negatives and tense only" mode, no more than 1 line in 4 is flagged in a typical meeting.
 
 **With readers**
 

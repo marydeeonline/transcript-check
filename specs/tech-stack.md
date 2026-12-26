@@ -23,6 +23,8 @@ Aim: the simplest stack that works, suited to building one small feature at a ti
 
 ## Local server
 
+**Decision: one server.** A single local Node server serves both the page and the AI endpoint (Feature 12). There is no separate AI service or second process.
+
 - Start it with one command (`npm start`), then open the address it prints. Opening `index.html` straight from disk won't work, because browsers block ES modules on `file://` pages.
 - Node's built-in `http` module only. No npm packages, no Express.
 - Listens on `127.0.0.1` only, so other machines on the network can't reach it.
@@ -34,7 +36,7 @@ Aim: the simplest stack that works, suited to building one small feature at a ti
 ### Stage 1: rules (always on, in the browser)
 
 - Pure JavaScript functions: transcript text in, list of flags out. They don't touch the page.
-- Covers what patterns can catch reliably: numbers and number words (with a specific reason for *-teen* / *-ty* sound-alikes), dates, negatives (*not, can't, won't, didn't, never*…), tense on a fixed list of decision and status verbs (*approve / approved*…), and likely names.
+- Covers what patterns can catch reliably: numbers and number words (with a specific reason for *-teen* / *-ty* sound-alikes), dates, negatives (*not, can't, won't, didn't, never*…) and the positive *can* (a possible misheard *can't*), tense on a fixed list of decision and status verbs (*approve / approved*…), and likely names.
 - Every rule produces a plain-language reason.
 - Each rule has its own unit tests with real-looking transcript lines.
 
