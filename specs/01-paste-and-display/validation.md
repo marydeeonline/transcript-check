@@ -72,12 +72,16 @@ The script starts the server, opens the page in headless Chrome, and for each sc
 
 Run `npm start` and open the URL it prints.
 
-- [ ] Using only the keyboard: Tab to the box, paste (Cmd+V), Tab to "Check", press Enter. The numbered lines appear.
-- [ ] The focus outline is clearly visible on the box and the button.
-- [ ] Paste a real transcript you use (e.g. a Teams or Zoom export). The lines look right, with no blank gaps and numbering from 1.
-- [ ] Press Check on an empty box. The message reads kindly and makes clear what to do.
-- [ ] Narrow the browser window. Long lines wrap with no sideways scrolling.
-- [ ] Optional: with VoiceOver on (Cmd+F5), pressing Check announces the results or the message.
+**Result, 2026-12-26: passed.** Mary ran it in Chrome. Two steps were done slightly differently, noted below.
+
+- [x] Using only the keyboard: Tab to the box, paste (Cmd+V), Tab to "Check", press Enter. The numbered lines appear.
+- [x] The focus outline is clearly visible on the box and the button.
+- [x] Paste a real transcript you use (e.g. a Teams or Zoom export). The lines look right, with no blank gaps and numbering from 1.
+  *Done with a made-up transcript in a meeting-export layout, not a real export. A real Teams or Zoom export still needs testing before Feature 2 is finished (see the roadmap).*
+- [x] Press Check on an empty box. The message reads kindly and makes clear what to do.
+- [x] Narrow the browser window. Long lines wrap with no sideways scrolling.
+  *Done by zooming in instead of narrowing the window. Browser check 3.13 covers a 320px-wide window.*
+- [ ] Optional, result not recorded: with VoiceOver on (Cmd+F5), pressing Check announces the results or the message.
 
 ## Roadmap "done when"
 
@@ -86,3 +90,5 @@ Run `npm start` and open the URL it prints.
 | Pasted text appears as numbered lines | 1.1, 3.2, 3.10 |
 | Blank lines are ignored | 1.4, 1.5, 3.2 |
 | An empty paste shows a friendly message | 1.9, 1.10, 3.3, 3.4, manual |
+
+The manual check also found a bug: repeated spaces inside a line were displayed as one. It was fixed (`white-space: pre-wrap`), and browser check 3.16 now covers it.

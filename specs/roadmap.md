@@ -11,10 +11,12 @@ Small, separate features, built one at a time in this order. Each one should wor
 ### 1. Paste and display
 A page with a text box and a "Check" button. On click, the transcript is shown back line by line. No flags yet.
 **Done when:** pasted text appears as numbered lines, blank lines are ignored, and an empty paste shows a friendly message.
+**Status: done** (2026-12-26). All automated checks and Mary's manual check passed.
 
 ### 2. Read timestamps and speakers
 Recognise common timestamp formats (`00:14:32`, `14:32`, `[00:14:32]`) and speaker labels (`Sarah:`, `Sarah Jones 00:14:32`) on each line, and show them separately from the spoken text.
 **Done when:** lines with and without timestamps or speakers both display correctly, with tests for each format.
+**Before it's finished:** test with a real Teams or Zoom export. Feature 1's manual check used only a made-up transcript in a meeting-export layout.
 
 ### 3. Flag numbers
 Flag lines containing figures, number words, dates, percentages and amounts, each with a plain-language reason. Reason only, no alternative.
