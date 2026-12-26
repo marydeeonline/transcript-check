@@ -86,14 +86,8 @@ test('1.15 imports in Node with no document or window', async () => {
   assert.doesNotMatch(source, /\b(document|window)\b/);
 });
 
-test('1.16 splits a 5,000-line transcript in under 100 ms', () => {
-  // Generated here for now. Task 7 adds the 5,000-line fixture file.
-  const rows = [];
-  for (let i = 0; i < 5000; i++) {
-    const s = String(i % 60).padStart(2, '0');
-    rows.push(`Speaker ${i % 4} 00:${String(Math.floor(i / 60) % 60).padStart(2, '0')}:${s}  we can't approve 15 items`);
-  }
-  const input = rows.join('\n');
+test('1.16 splits a 5,000-line transcript in under 100 ms', async () => {
+  const input = await readFile(new URL('./fixtures/large-5000.txt', import.meta.url), 'utf8');
   const start = performance.now();
   const lines = splitLines(input);
   const elapsed = performance.now() - start;

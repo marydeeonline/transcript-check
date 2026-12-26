@@ -1,0 +1,6 @@
+Sarah: Can everyone see the slide titled <b>Q3 plan</b>?
+Tomasz: The link in chat shows as <a href="https://example.com">here</a> for me.
+Priya: Odd. Mine says <img src=x onerror="window.__pwned=1"> instead of a picture.
+Sarah: And this came through as <script>window.__pwned=1</script> in the notes.
+Tomasz: Costs are R&D &amp; travel, both under 5 < 10 > 3 in the old sheet.
+Priya: I'll paste the "quoted" text and the 'single' one too.
