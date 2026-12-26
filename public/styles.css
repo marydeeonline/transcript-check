@@ -1,0 +1,81 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #6b6b6b;
+  border-radius: 4px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #1f4e8c;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #173b6b;
+}
+
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d35400;
+  outline-offset: 2px;
+}
+
+#results {
+  margin-top: 1.5rem;
+}
+
+#results ol {
+  margin: 0;
+  padding-left: 3.5rem;
+}
+
+#results li {
+  padding: 0.125rem 0;
+}
+
+#results li,
+#results p {
+  overflow-wrap: anywhere;
+}

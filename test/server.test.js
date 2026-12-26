@@ -29,7 +29,7 @@ function get(path) {
   });
 }
 
-test('2.1 GET / serves the page with the Check button', { todo: 'needs public/index.html from task 6' }, async () => {
+test('2.1 GET / serves the page with the Check button', async () => {
   const res = await get('/');
   assert.equal(res.status, 200);
   assert.match(res.type, /^text\/html/);
