@@ -254,6 +254,10 @@ The same four number errors appear in **both** of Mary's Google Meet exports, ch
 - Relative dates (*today, tomorrow, next week*): decided not to flag them. Also *oh* used as zero.
 - Joining a sentence that a transcriber has split across two turns.
 
+## Known limitations
+
+- **A short phrase written like a name, after a time.** A line holding only a time and a short phrase where every word has a capital letter, such as `00:00:31 Good Morning`, is read as a heading, with *Good Morning* as the speaker. No words are lost: the speaker name is still shown on the line below. None of the samples has a line like this. If one turns up in a real export, adding the first word (here *Good*) to the never-a-speaker first words (R12) fixes it.
+
 ## Decisions on the open points (Mary, 2026-12-27)
 
 1. **The 13th and the 30th** always get the sound-alike pair, with or without a month. The 14th to the 19th get the normal date reason (R40).
