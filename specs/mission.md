@@ -41,6 +41,7 @@ The user pastes a transcript and sees a list of high-stakes lines. For each flag
 - **A possible alternative reading, only for some error types:**
   - **Word-boundary and context errors:** a hedged alternative (e.g. "Possibly *in the leaves*?"), because the reader may not think of it on their own.
   - **Numbers, plain negatives, tense and plurals:** a reason only. The tool can't guess what was actually said, and it won't pretend to. The reason may name the sound-alike pair (e.g. "*fifteen* and *fifty* sound alike", "*approve* and *approved* sound alike") so the reader knows what to listen for, but it never says which one was said.
+  - **One exception: prices with no decimal point.** Transcribers often drop the point when a price is said as "forty fifty", so *£40.50* becomes *£4050*. For a price like this, the reason may name the decimal reading as a possibility (e.g. "It could also be *£40.50*."). It never says which one is right, and the transcript is never changed.
 
 ## Principles
 
@@ -68,7 +69,7 @@ Each measure can be counted or tested. Measures 1–5 are checked by automated t
 
 1. **Speed.** For a 5,000-line transcript (about a 2-hour meeting), the rule-based check shows its results in under 2 seconds on a normal laptop.
 2. **Coverage.** In the test transcripts, 100% of lines that contain a figure, number word, date, negative or listed decision verb are flagged. 0 flags are raised by timestamps alone.
-3. **Explains, never corrects.** 100% of flags have a non-empty, plain-language reason. 0 alternatives appear on number, negation, tense or plural flags.
+3. **Explains, never corrects.** 100% of flags have a non-empty, plain-language reason. 0 alternatives appear on number, negation, tense or plural flags, except the hedged decimal reading on a price written with no decimal point.
 4. **Where to check.** On lines that have a timestamp and/or speaker, 100% of flags name them in the "where to check" pointer.
 5. **Privacy.** With the AI check off, the page makes 0 network requests apart from loading itself. With it on, 0 requests are made before the user agrees.
 

@@ -52,17 +52,32 @@ Aim: the simplest stack that works, suited to building one small feature at a ti
 
 ## Shared data shape
 
+The transcript reader turns pasted text into export details (such as Google Meet's attendee list) and a list of sentences. Each sentence is one `Line`:
+
+```
+Line {
+  index       // position in the shown list
+  spoken      // the sentence, exactly as written
+  speaker     // if known
+  timestamp   // if known (start time as written)
+  pastedLine  // which pasted line it came from
+}
+```
+
 Rules and AI both produce flags in one shape, so the display code doesn't care where a flag came from:
 
 ```
 Flag {
-  lineIndex     // which transcript line
+  lineIndex     // which sentence (the Line it belongs to)
   type          // "number" | "negation" | "tense" | "plural" | "name" | "word-boundary" | "context"
   excerpt       // the words that triggered it
+  start, end    // where the excerpt sits in the sentence's spoken text (for highlighting)
   reason        // plain-language explanation
-  alternative   // optional hedged reading; only for word-boundary and context
-  timestamp     // if the line has one
-  speaker       // if the line has one
+  alternative   // optional hedged reading; only for word-boundary and context, and for the
+                // decimal reading of a price written with no decimal point ("£4050" -> "£40.50")
+  pointer       // "where to check" wording: start time ("from"), speaker, and the sentence's first words
+  timestamp     // if the sentence has one
+  speaker       // if the sentence has one
   source        // "rules" | "ai"
 }
 ```

@@ -2,7 +2,7 @@
 
 Small, separate features, built one at a time in this order. Each one should work and be testable on its own before the next starts. Write a short spec for each feature before building it. (Exception: Features 2 and 3 are built together as one feature. See below.)
 
-**Benchmark, built up as we go.** Each detection feature (3–7, 14–16) adds its sample cases to a shared benchmark of real transcripts with errors verified against the recording, including accented and non-native speakers. The mission's success measures 6–8 are reported from it.
+**Benchmark, built up as we go.** Each detection feature (3–7, 14–16, 20) adds its sample cases to a shared benchmark of real transcripts with errors verified against the recording, including accented and non-native speakers. The mission's success measures 6–8 are reported from it.
 
 ---
 
@@ -17,18 +17,19 @@ A page with a text box and a "Check" button. On click, the transcript is shown b
 **Next up.** Features 2 and 3 are built together as one feature, with one spec, one branch and one merge. They depend on each other: the number check has to know which parts of a line are timestamps so that it doesn't flag them, and the first flags give the timestamp and speaker display something real to show. They keep their own numbers so that references to other features stay the same.
 
 **Part A: Read timestamps and speakers (Feature 2).**
-Recognise common timestamp formats (`00:14:32`, `14:32`, `[00:14:32]`) and speaker labels (`Sarah:`, `Sarah Jones 00:14:32`) on each line, and show them separately from the spoken text.
+Recognise common timestamp formats (`00:14:32`, `14:32`, `[00:14:32]`) and speaker labels (`Sarah:`, `Sarah Jones 00:14:32`) on each line, and show them separately from the spoken text. Formats in priority order: **Google Meet** first (from Mary's two real exports, with and without times), then Teams, then Zoom. Google Meet's title and date, attendee list, headings, "Meeting ended…" or "Transcription ended…" line and computer-generated note are export details, not speech. In Google Meet, a time on its own line marks where the paragraph below it starts. Speech is split into sentences, each keeping its speaker, so that flags point to one sentence rather than a whole paragraph.
 
 **Part B: Flag numbers (Feature 3).**
-Flag lines containing figures, number words, dates, percentages and amounts, each with a plain-language reason. Reason only, no alternative.
+Flag every number and date (figures, number words, ordinals, dates, day and month names, times, percentages and amounts), each with a plain-language reason. Reason only, with one exception: a price with no decimal point, such as "£4050", may name the decimal reading ("It could also be £40.50").
 Numbers in the *-teen* / *-ty* range (13–19 and 30–90, as words or figures, including inside larger amounts such as "15,000" or "£40") get a specific reason that names the sound-alike, e.g. "*Fifteen* and *fifty* sound alike. Check which was said."
+Broken numbers such as "£,300" get their own reason: a digit may be missing. Each flag says where to check: it quotes the first few words of the sentence, and gives the paragraph's time ("Listen from 00:00:49…") and the speaker when they are known.
 
 **Done when:**
 - lines with and without timestamps or speakers both display correctly, with tests for each format;
 - a sample transcript's number lines are flagged, and timestamps themselves are not;
 - every *-teen* / *-ty* number gets the sound-alike reason.
 
-**Before it's finished:** test with a real Teams or Zoom export. Feature 1's manual check used only a made-up transcript in a meeting-export layout.
+**Before it's finished:** test with a real export. Mary's two real Google Meet exports (her reading of a made-up script, with and without times) are saved in `samples/` and their real errors are test cases. A real Teams or Zoom export is still wanted.
 
 ### 4. Flag negatives
 Flag lines containing negation (*not, no, never, can't, won't, didn't, isn't*…), with a reason explaining how mishearing could reverse the meaning. Reason only.
@@ -41,7 +42,7 @@ Flag lines containing a verb from a short list of decision and status verbs (e.g
 **Done when:** both forms of every listed verb are flagged (*approve / approves / approved*), verbs not on the list are not, and the list sits in one place where it can be edited.
 
 ### 6. "Where to check" on every flag
-Each flag ends with a pointer, e.g. "Check the recording at 00:14:32, or ask Sarah." It falls back gracefully when the timestamp or speaker is missing.
+Each flag ends with a pointer, e.g. "Check the recording at 00:14:32, or ask Sarah." It falls back gracefully when the timestamp or speaker is missing. Built as part of Features 2 + 3: the pointer gives the paragraph's time as "from", the speaker, and a quote of the sentence's first few words. **Marked done when Features 2 + 3 merge.** The wording is checked when we test with readers.
 **Done when:** all four combinations (both / timestamp only / speaker only / neither) produce sensible wording.
 
 ### 7. Flag likely names
@@ -111,6 +112,14 @@ Read Word transcripts (as exported by Teams and others) in the browser.
 ### 19. Deploy
 Host the page and the server so other people can use it without installing anything. Re-check that no transcript text is logged or stored.
 **Done when:** it works from a public URL and the privacy note is accurate for the hosted version.
+
+---
+
+## Phase 6: Later
+
+### 20. Check names against a list of people
+The user can paste in the names of the people involved (for example the attendee list), and Skreeve flags names in the transcript that look like a misheard version of one of them. Real examples from Mary's Google Meet exports: *Tomasz* transcribed as *Thomas* in one and *Tomas* in the other. The reason names both, e.g. "*Thomas* looks like *Tomasz*, who is on your list of people. Check which was meant." Reason only: like every flag, it never changes the transcript. Runs in the browser, so the names stay private. Builds on Feature 7 (likely names). Google Meet's attendee list, which Features 2 + 3 already pick out, could fill the list in automatically.
+**Done when:** *Thomas* and *Tomas* are flagged when *Tomasz* is on the list, names that match the list exactly are not flagged, and names that look nothing like anyone on the list are left to Feature 7.
 
 ---
 
