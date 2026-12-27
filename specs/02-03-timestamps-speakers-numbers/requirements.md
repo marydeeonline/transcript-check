@@ -200,7 +200,7 @@ Transcribers often drop the decimal point when a price is said as "forty fifty",
 
 - **R47.** A flagged sentence has a visible marker that doesn't depend on colour alone (e.g. a "Check" label and a border).
 - **R48.** The words that triggered each flag are highlighted in the sentence, with an underline as well as a colour.
-- **R49.** The flags are listed under the sentence, in order, each with its excerpt, its reason and, with no timestamp, its pointer.
+- **R49.** The flags are listed under the sentence, in order, each with its excerpt and its reason. The "Where to check" pointer is shown **once per sentence**, after its flags, because every flag in a sentence has the same pointer (agreed with Mary, 2026-12-27).
 - **R50.** Every sentence is shown, flagged or not. A "flagged only" view waits for Features 8 and 9.
 - **R51.** Screen readers announce how many flags a sentence has and read each reason.
 
