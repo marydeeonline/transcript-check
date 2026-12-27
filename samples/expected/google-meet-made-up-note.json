@@ -1,0 +1,64 @@
+{
+  "sample": "google-meet-made-up-note.txt",
+  "note": "Made up. Tests the computer-generated note after the closing line, and the same words inside speech.",
+  "details": {
+    "attendees": [],
+    "other": [
+      "Meeting Jan 5, 2027 at 09:00 GMT - Transcript",
+      "Transcription ended after 00:00:31",
+      "This editable transcript was computer generated and might contain errors. People can also change the text after it was created."
+    ]
+  },
+  "summary": {
+    "sentences": 5,
+    "flagged": 2,
+    "flags": 2
+  },
+  "sentences": [
+    {
+      "spoken": "Good morning.",
+      "speaker": "Priya Shah",
+      "timestamp": "00:00:03",
+      "flags": []
+    },
+    {
+      "spoken": "I read a note that said this editable transcript was computer generated and might contain errors.",
+      "speaker": "Priya Shah",
+      "timestamp": "00:00:03",
+      "flags": []
+    },
+    {
+      "spoken": "We should check the 15 figures.",
+      "speaker": "Priya Shah",
+      "timestamp": "00:00:03",
+      "flags": [
+        {
+          "excerpt": "15",
+          "kind": "number",
+          "pairs": [
+            "fifteen/fifty"
+          ]
+        }
+      ],
+      "pointer": "Listen from 00:00:03 for the sentence starting \"We should check the 15 figures.\", or ask Priya Shah."
+    },
+    {
+      "spoken": "Agreed.",
+      "speaker": "Sam Okafor",
+      "timestamp": "00:00:20",
+      "flags": []
+    },
+    {
+      "spoken": "I will do it by Monday.",
+      "speaker": "Sam Okafor",
+      "timestamp": "00:00:20",
+      "flags": [
+        {
+          "excerpt": "Monday",
+          "kind": "day"
+        }
+      ],
+      "pointer": "Listen from 00:00:20 for the sentence starting \"I will do it by Monday.\", or ask Sam Okafor."
+    }
+  ]
+}

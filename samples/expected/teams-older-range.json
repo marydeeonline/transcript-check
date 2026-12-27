@@ -1,0 +1,78 @@
+{
+  "sample": "teams-older-range.txt",
+  "note": "Made up. Older Teams layout: time range, then name on its own line, then speech.",
+  "details": {
+    "attendees": [],
+    "other": []
+  },
+  "summary": {
+    "sentences": 6,
+    "flagged": 4,
+    "flags": 4
+  },
+  "sentences": [
+    {
+      "spoken": "Good morning.",
+      "speaker": "Priya Shah",
+      "timestamp": "0:0:3.0",
+      "flags": []
+    },
+    {
+      "spoken": "The report is due on the 21st of May.",
+      "speaker": "Priya Shah",
+      "timestamp": "0:0:3.0",
+      "flags": [
+        {
+          "excerpt": "21st of May",
+          "kind": "date"
+        }
+      ],
+      "pointer": "Listen from 0:0:3.0 for the sentence starting \"The report is due on the…\", or ask Priya Shah."
+    },
+    {
+      "spoken": "I sent the draft on Monday.",
+      "speaker": "Sam Okafor",
+      "timestamp": "0:0:8.100",
+      "flags": [
+        {
+          "excerpt": "Monday",
+          "kind": "day"
+        }
+      ],
+      "pointer": "Listen from 0:0:8.100 for the sentence starting \"I sent the draft on Monday.\", or ask Sam Okafor."
+    },
+    {
+      "spoken": "It has 14 pages.",
+      "speaker": "Sam Okafor",
+      "timestamp": "0:0:8.100",
+      "flags": [
+        {
+          "excerpt": "14",
+          "kind": "number",
+          "pairs": [
+            "fourteen/forty"
+          ]
+        }
+      ],
+      "pointer": "Listen from 0:0:8.100 for the sentence starting \"It has 14 pages.\", or ask Sam Okafor."
+    },
+    {
+      "spoken": "Thanks.",
+      "speaker": "Priya Shah",
+      "timestamp": "0:0:16.500",
+      "flags": []
+    },
+    {
+      "spoken": "Let's review it at 3pm.",
+      "speaker": "Priya Shah",
+      "timestamp": "0:0:16.500",
+      "flags": [
+        {
+          "excerpt": "3pm",
+          "kind": "time"
+        }
+      ],
+      "pointer": "Listen from 0:0:16.500 for the sentence starting \"Let's review it at 3pm.\", or ask Priya Shah."
+    }
+  ]
+}

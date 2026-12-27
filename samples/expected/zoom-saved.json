@@ -1,0 +1,63 @@
+{
+  "sample": "zoom-saved.txt",
+  "note": "Made up. Zoom saved-transcript layout: [Name] time on its own line, speech underneath. [laughter] stays in the speech.",
+  "details": {
+    "attendees": [],
+    "other": []
+  },
+  "summary": {
+    "sentences": 6,
+    "flagged": 2,
+    "flags": 2
+  },
+  "sentences": [
+    {
+      "spoken": "Morning.",
+      "speaker": "Grace Lee",
+      "timestamp": "10:14:32",
+      "flags": []
+    },
+    {
+      "spoken": "Quick update on the launch.",
+      "speaker": "Grace Lee",
+      "timestamp": "10:14:32",
+      "flags": []
+    },
+    {
+      "spoken": "We moved it to Thursday.",
+      "speaker": "Omar Haddad",
+      "timestamp": "10:14:40",
+      "flags": [
+        {
+          "excerpt": "Thursday",
+          "kind": "tuesday-thursday"
+        }
+      ],
+      "pointer": "Listen from 10:14:40 for the sentence starting \"We moved it to Thursday.\", or ask Omar Haddad."
+    },
+    {
+      "spoken": "The press release goes out at 9.",
+      "speaker": "Omar Haddad",
+      "timestamp": "10:14:40",
+      "flags": [
+        {
+          "excerpt": "9",
+          "kind": "number"
+        }
+      ],
+      "pointer": "Listen from 10:14:40 for the sentence starting \"The press release goes out at…\", or ask Omar Haddad."
+    },
+    {
+      "spoken": "[laughter] Of course it does.",
+      "speaker": "Grace Lee",
+      "timestamp": "10:14:51",
+      "flags": []
+    },
+    {
+      "spoken": "Thanks, Omar.",
+      "speaker": "Grace Lee",
+      "timestamp": "10:14:51",
+      "flags": []
+    }
+  ]
+}

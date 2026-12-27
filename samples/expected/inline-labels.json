@@ -1,0 +1,128 @@
+{
+  "sample": "inline-labels.txt",
+  "note": "Made up. Inline layouts L1-L5, labels that are not speakers (Note, Action item), a guest note, a generic label, a non-native speaker's phrasing, and an unlabelled line.",
+  "details": {
+    "attendees": [],
+    "other": []
+  },
+  "summary": {
+    "sentences": 12,
+    "flagged": 5,
+    "flags": 7
+  },
+  "sentences": [
+    {
+      "spoken": "We need 2 more trainers for the 13th.",
+      "speaker": "Sarah Jones",
+      "timestamp": "00:00:05",
+      "flags": [
+        {
+          "excerpt": "2",
+          "kind": "number"
+        },
+        {
+          "excerpt": "13th",
+          "kind": "date",
+          "pairs": [
+            "thirteenth/thirtieth"
+          ]
+        }
+      ],
+      "pointer": "Listen from 00:00:05 for the sentence starting \"We need 2 more trainers for…\", or ask Sarah Jones."
+    },
+    {
+      "spoken": "Is that possible?",
+      "speaker": "Sarah Jones",
+      "timestamp": "00:00:12",
+      "flags": []
+    },
+    {
+      "spoken": "Yes, is possible.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "I can ask 3 colleagues from Kraków office.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "3",
+          "kind": "number"
+        }
+      ],
+      "pointer": "Ask Tomasz Nowak, or find the sentence starting \"I can ask 3 colleagues from…\" in the recording."
+    },
+    {
+      "spoken": "We will meet again in 2 weeks.",
+      "speaker": null,
+      "timestamp": "00:00:20",
+      "flags": [
+        {
+          "excerpt": "2",
+          "kind": "number"
+        }
+      ],
+      "pointer": "Listen from 00:00:20 for the sentence starting \"We will meet again in 2…\"."
+    },
+    {
+      "spoken": "Thanks all.",
+      "speaker": null,
+      "timestamp": "00:00:31",
+      "flags": []
+    },
+    {
+      "spoken": "Note: the room is booked.",
+      "speaker": null,
+      "timestamp": "00:00:40",
+      "flags": []
+    },
+    {
+      "spoken": "Action item: Tomasz to send names by 5th of February.",
+      "speaker": null,
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "5th of February",
+          "kind": "date"
+        }
+      ],
+      "pointer": "Find the sentence starting \"Action item: Tomasz to send names…\" in the recording."
+    },
+    {
+      "spoken": "Sorry, I was on mute.",
+      "speaker": "Zoë O'Brien (Guest)",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "Is it twenty-five or twenty-six people?",
+      "speaker": "Zoë O'Brien (Guest)",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "twenty-five",
+          "kind": "number"
+        },
+        {
+          "excerpt": "twenty-six",
+          "kind": "number"
+        }
+      ],
+      "pointer": "Ask Zoë O'Brien (Guest), or find the sentence starting \"Is it twenty-five or twenty-six people?\" in the recording."
+    },
+    {
+      "spoken": "No one told me.",
+      "speaker": "Speaker 1",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "And another thing from me.",
+      "speaker": null,
+      "timestamp": null,
+      "flags": []
+    }
+  ]
+}

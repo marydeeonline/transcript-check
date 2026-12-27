@@ -19,12 +19,12 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | # | Input | Expected | Req |
 |---|---|---|---|
 | 1.1 | `samples/google-meet-real-export.txt` | `details.attendees` is `["Mary Dee"]`; `Attendees`, `Transcript` and `Meeting ended after 00:01:42 👋` are in `details`, not in `lines` | R1, R2 |
-| 1.2 | Same file | every line has speaker `Mary Dee`, timestamp null; the sentences match `samples/google-meet-expected.md` exactly | R19, R20 |
+| 1.2 | Same file | every line has speaker `Mary Dee`, timestamp null; the sentences match `samples/expected/google-meet-real-export.json` exactly | R19, R20 |
 | 1.3 | Same file | no flag anywhere comes from export details (in particular not `00:01:42`) | R2, R30 |
 | 1.4 | `Attendees` appearing mid-transcript, or with no later `Transcript` line | stays as spoken text | R3, R14 |
 | 1.5 | `Meeting ended after 00:01:42` that is not after the last paragraph of speech | stays as spoken text, and its time is flagged | R3, R7 |
 | 1.5a | `samples/google-meet-real-export-with-times.txt` | the title `Meeting Dec 27, 2026 at 13:25 GMT - Transcript` and `Transcription ended after 00:01:54` are in `details`, not in `lines` | R1, R2 |
-| 1.5b | Same file | the four time lines are not shown as items; every sentence in a paragraph has that paragraph's time (`00:00:08`, `00:00:30`, `00:00:49`, `00:01:11`) and speaker `Mary Dee`; sentences match `samples/google-meet-with-times-expected.md` | R15, R20 |
+| 1.5b | Same file | the four time lines are not shown as items; every sentence in a paragraph has that paragraph's time (`00:00:08`, `00:00:30`, `00:00:49`, `00:01:11`) and speaker `Mary Dee`; sentences match `samples/expected/google-meet-real-export-with-times.json` | R15, R20 |
 | 1.5c | Same file | no flag comes from the title's date and time, the paragraph times or the closing duration | R2, R30 |
 | 1.5d | `samples/google-meet-made-up-note.txt`: a made-up G2 export with the note *"This editable transcript was computer generated and might contain errors. People can also change the text after it was created."* on the line after `Transcription ended after …` | the note is in `details`; the same words placed inside a paragraph stay in the speech | R1, R3 |
 
@@ -76,7 +76,7 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 |---|---|---|---|
 | 3.1 | `The price is £4050 per person.` | `£4050` flagged; reason names forty/fourteen and fifty/fifteen and says *"It could also be £40.50."*; `alternative` is `£40.50` | R39, R41a, R42 |
 | 3.2 | `Last year it was 1450.` (after 3.1) | `1450` flagged; reason names fourteen/forty and fifty/fifteen and says *"It could also be £14.50."*; `alternative` is `£14.50` | R41a, R42a, R42b |
-| 3.3 | `If you can't get in ring extension 407, one more thing.` | `407` flagged with the code opening (*"a digit can be dropped"*); `one` flagged; no price warning | R43a |
+| 3.3 | `If you can't get in ring extension 407, one more thing.` | `407` flagged with the code opening (*"a digit can be dropped"*); no price warning; `one more thing` not flagged | R43a, R35 |
 | 3.4 | `If it's more than£,300, it goes to Thomas.` | `£,300` flagged with the broken-number opening (*"a digit may be missing"*) | R43b |
 | 3.4a | Pointers for 3.1–3.4 in the export with times | *"Listen from 00:00:49 …"* for `£4050` and `1450`, *"from 00:01:11"* for `407`, *"from 00:00:30"* for `£,300`, each quoting its sentence start and naming Mary Dee | R44 |
 | 3.5 | Every flag in both real exports | matches the expected-results file for that export (excerpt, reason, pointer) | all |
@@ -96,8 +96,8 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | 3.14 | `by Friday`, `in June`, `in May`, `since March` | flagged | R34 |
 | 3.15 | `May I ask?`, `we may go`, `they march on` | no flag | R34 |
 | 3.16 | `at 2:30`, `3pm`, `three o'clock`, `in 2017` | one flag each | R34 |
-| 3.17 | `no one`, `someone`, `the one thing`, `first of all`, `just a second` | no flags | R35 |
-| 3.18 | `one more thing`, `the first session` | flagged | R29 |
+| 3.17 | `no one`, `someone`, `One more thing.`, `one last thing`, `one other thing`, `the one thing I need`, `one thing I'd add`, `first of all`, `just a second` | no flags | R35 |
+| 3.18 | `one more trainer`, `one hundred`, `one pound`, `the first session` | flagged | R29 |
 | 3.19 | `a couple of`, `a few`, `several` | no flags | R36 |
 | 3.20 | Speaker `Speaker 1`, timestamp `00:14:32`, spoken `Thanks.` | no flags | R30 |
 | 3.21 | Every heading, timestamp, block number and export detail in every sample | 0 flags from them (success measure 2) | R30 |

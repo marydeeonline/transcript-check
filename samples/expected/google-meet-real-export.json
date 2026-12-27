@@ -1,0 +1,381 @@
+{
+  "sample": "google-meet-real-export.txt",
+  "note": "Real Google Meet export of a made-up script read by Mary. Real errors: £4050 (said £40.50), 1450 (said £14.50), 407 (said 4407), £,300 (said £1,300), Thomas (said Tomasz; Feature 20).",
+  "details": {
+    "attendees": [
+      "Mary Dee"
+    ],
+    "other": [
+      "Attendees",
+      "Transcript",
+      "Meeting ended after 00:01:42 👋"
+    ]
+  },
+  "summary": {
+    "sentences": 29,
+    "flagged": 17,
+    "flags": 25
+  },
+  "sentences": [
+    {
+      "spoken": "Right, good morning everyone.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "This is the project update for Thursday the 14th of January.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "Thursday",
+          "kind": "tuesday-thursday"
+        },
+        {
+          "excerpt": "14th of January",
+          "kind": "date"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"This is the project update for…\" in the recording."
+    },
+    {
+      "spoken": "First of all, the budget.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "We asked for £50,000 and the board approved 15.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "£50,000",
+          "kind": "number",
+          "pairs": [
+            "fifty/fifteen"
+          ]
+        },
+        {
+          "excerpt": "15",
+          "kind": "number",
+          "pairs": [
+            "fifteen/fifty"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"We asked for £50,000 and the…\" in the recording."
+    },
+    {
+      "spoken": "So, we've got £15,000 to spend before the end of the first quarter, not 50.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "£15,000",
+          "kind": "number",
+          "pairs": [
+            "fifteen/fifty"
+          ]
+        },
+        {
+          "excerpt": "first quarter",
+          "kind": "number"
+        },
+        {
+          "excerpt": "50",
+          "kind": "number",
+          "pairs": [
+            "fifty/fifteen"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"So, we've got £15,000 to spend…\" in the recording."
+    },
+    {
+      "spoken": "Now, Sarah can sign off anything under £1,300, but she can't sign off anything over that.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "£1,300",
+          "kind": "number",
+          "pairs": [
+            "thirteen/thirty"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"Now, Sarah can sign off anything…\" in the recording."
+    },
+    {
+      "spoken": "If it's more than£,300, it goes to Thomas.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "£,300",
+          "kind": "broken"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"If it's more than£,300, it goes…\" in the recording."
+    },
+    {
+      "spoken": "The training starts on Tuesday, the 3rd of March, not Thursday.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "Tuesday",
+          "kind": "tuesday-thursday"
+        },
+        {
+          "excerpt": "3rd of March",
+          "kind": "date"
+        },
+        {
+          "excerpt": "Thursday",
+          "kind": "tuesday-thursday"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"The training starts on Tuesday, the…\" in the recording."
+    },
+    {
+      "spoken": "We've booked a room for 16 people.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "16",
+          "kind": "number",
+          "pairs": [
+            "sixteen/sixty"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"We've booked a room for 16…\" in the recording."
+    },
+    {
+      "spoken": "The hotel wrote down 60, so I called them and they've corrected it.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "60",
+          "kind": "number",
+          "pairs": [
+            "sixty/sixteen"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"The hotel wrote down 60, so…\" in the recording."
+    },
+    {
+      "spoken": "We had um 90 replies to the survey and 19 complaints.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "90",
+          "kind": "number",
+          "pairs": [
+            "ninety/nineteen"
+          ]
+        },
+        {
+          "excerpt": "19",
+          "kind": "number",
+          "pairs": [
+            "nineteen/ninety"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"We had um 90 replies to…\" in the recording."
+    },
+    {
+      "spoken": "17 of those were about sound, but nobody complained about the trainer.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "17",
+          "kind": "number",
+          "pairs": [
+            "seventeen/seventy"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"17 of those were about sound,…\" in the recording."
+    },
+    {
+      "spoken": "Now the contract.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "Priya has reviewed it, but she hasn't signed it.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "We can't start until she does.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "We can order the equipment though because that's covered by the old agreement.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "The price is £4050 per person.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "£4050",
+          "kind": "number",
+          "pairs": [
+            "forty/fourteen",
+            "fifty/fifteen"
+          ],
+          "alternative": "£40.50"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"The price is £4050 per person.\" in the recording."
+    },
+    {
+      "spoken": "Last year it was 1450.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "1450",
+          "kind": "number",
+          "pairs": [
+            "fourteen/forty",
+            "fifty/fifteen"
+          ],
+          "alternative": "£14.50"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"Last year it was 1450.\" in the recording."
+    },
+    {
+      "spoken": "That's a big jump and I can see why people asking about it.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "The meeting is at 2:30 in room 115.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "2:30",
+          "kind": "time",
+          "pairs": [
+            "thirty/thirteen"
+          ]
+        },
+        {
+          "excerpt": "115",
+          "kind": "code",
+          "pairs": [
+            "fifteen/fifty"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"The meeting is at 2:30 in…\" in the recording."
+    },
+    {
+      "spoken": "If you can't get in ring extension 407, one more thing.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "407",
+          "kind": "code"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"If you can't get in ring…\" in the recording."
+    },
+    {
+      "spoken": "I said we'd finish by 30th of June.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "30th of June",
+          "kind": "date",
+          "pairs": [
+            "thirtieth/thirteenth"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"I said we'd finish by 30th…\" in the recording."
+    },
+    {
+      "spoken": "That's now the 13th.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "13th",
+          "kind": "date",
+          "pairs": [
+            "thirteenth/thirtieth"
+          ]
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"That's now the 13th.\" in the recording."
+    },
+    {
+      "spoken": "We can do it, but we can't lose another week.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "And to sum up, the budget's agreed.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "The contract isn't signed.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "The one thing I need from you by Friday is your final numbers.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": [
+        {
+          "excerpt": "Friday",
+          "kind": "day"
+        }
+      ],
+      "pointer": "Ask Mary Dee, or find the sentence starting \"The one thing I need from…\" in the recording."
+    },
+    {
+      "spoken": "Thank you.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    },
+    {
+      "spoken": "That's everything.",
+      "speaker": "Mary Dee",
+      "timestamp": null,
+      "flags": []
+    }
+  ]
+}

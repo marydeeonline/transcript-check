@@ -35,8 +35,8 @@ samples/
   README.md                   # what samples are; never used for success measures
   google-meet-real-export.txt            # Mary's real export, no times (saved 2026-12-27, unchanged)
   google-meet-real-export-with-times.txt # Mary's real export, with times (saved 2026-12-27, unchanged)
-  google-meet-expected.md                # hand-written expected sentences and flags, no-times export
-  google-meet-with-times-expected.md     # the same for the export with times
+  expected/*.json                        # hand-written expected sentences, speakers, times, flags
+                                         # and pointers, one file per sample
   google-meet-made-up-note.txt           # made-up G2 export with a "computer generated" note
   teams-heading.txt           # made-up, Teams layout (T1)
   teams-older-range.txt       # made-up, older Teams layout (T2)

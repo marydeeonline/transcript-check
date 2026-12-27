@@ -118,7 +118,7 @@ Decisions agreed with Mary on 2026-12-27 are built in. Points still open are lis
   - Day names on their own (*Monday … Sunday*, any case). A day name next to a date (*"Thursday the 14th of January"*) is **its own flag**, separate from the date, so that it keeps its own reason.
   - Month names on their own. *May*, *March* and *August* count only with a capital letter. *May* and *March* at the start of a sentence count only when a day number or year is next to them (*"May I ask…"* is not flagged).
   - Clock times said in the speech (*2:30*, *3pm*, *three o'clock*) and years (*2027*, *twenty twenty-seven*).
-- **R35. Not numbers (exceptions).** *no one, someone, anyone, everyone, the one, this one, that one, which one, each one, every one, one another, first of all, at first, just a second, wait a second*. The list sits in one place where it can be edited. Anything not on the list is flagged.
+- **R35. Not numbers (exceptions).** *no one, someone, anyone, everyone, the one, this one, that one, which one, each one, every one, one another, one more thing, one last thing, one other thing, one thing (as in "the one thing I need", "one thing I'd add"), first of all, at first, just a second, wait a second*. In these, *one* isn't really being used as a number. The list sits in one place where it can be edited. Anything not on the list is flagged, so *"one more trainer"* and *"one hundred"* still are.
 - **R36.** Vague amounts (*a couple, a few, several, many*) are not numbers. Neither is *once*, which usually means "when" (*"once we've signed"*).
 
 ### One flag per number

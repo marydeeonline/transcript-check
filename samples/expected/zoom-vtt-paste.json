@@ -1,0 +1,74 @@
+{
+  "sample": "zoom-vtt-paste.txt",
+  "note": "Made up. Zoom subtitle-style text: WEBVTT header and block numbers (not shown), time ranges, Name: speech.",
+  "details": {
+    "attendees": [],
+    "other": []
+  },
+  "summary": {
+    "sentences": 5,
+    "flagged": 2,
+    "flags": 4
+  },
+  "sentences": [
+    {
+      "spoken": "Can everyone hear me?",
+      "speaker": "Lena Fischer",
+      "timestamp": "00:00:04.120",
+      "flags": []
+    },
+    {
+      "spoken": "Yes.",
+      "speaker": "Rahul Mehta",
+      "timestamp": "00:00:07.500",
+      "flags": []
+    },
+    {
+      "spoken": "The budget for the second phase is 30 thousand.",
+      "speaker": "Rahul Mehta",
+      "timestamp": "00:00:07.500",
+      "flags": [
+        {
+          "excerpt": "second",
+          "kind": "number"
+        },
+        {
+          "excerpt": "30 thousand",
+          "kind": "number",
+          "pairs": [
+            "thirty/thirteen"
+          ]
+        }
+      ],
+      "pointer": "Listen from 00:00:07.500 for the sentence starting \"The budget for the second phase…\", or ask Rahul Mehta."
+    },
+    {
+      "spoken": "Thirty or thirteen?",
+      "speaker": "Lena Fischer",
+      "timestamp": "00:00:12.900",
+      "flags": [
+        {
+          "excerpt": "Thirty",
+          "kind": "number",
+          "pairs": [
+            "thirty/thirteen"
+          ]
+        },
+        {
+          "excerpt": "thirteen",
+          "kind": "number",
+          "pairs": [
+            "thirteen/thirty"
+          ]
+        }
+      ],
+      "pointer": "Listen from 00:00:12.900 for the sentence starting \"Thirty or thirteen?\", or ask Lena Fischer."
+    },
+    {
+      "spoken": "Please confirm in the chat.",
+      "speaker": "Lena Fischer",
+      "timestamp": "00:00:12.900",
+      "flags": []
+    }
+  ]
+}

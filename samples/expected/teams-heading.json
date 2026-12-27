@@ -1,0 +1,97 @@
+{
+  "sample": "teams-heading.txt",
+  "note": "Made up. Teams layout: name and time on their own line, speech underneath.",
+  "details": {
+    "attendees": [],
+    "other": []
+  },
+  "summary": {
+    "sentences": 8,
+    "flagged": 4,
+    "flags": 4
+  },
+  "sentences": [
+    {
+      "spoken": "Hello everyone, thank you for joining.",
+      "speaker": "Anna Kowalska",
+      "timestamp": "0:03",
+      "flags": []
+    },
+    {
+      "spoken": "Today we look at the venue and the catering.",
+      "speaker": "Anna Kowalska",
+      "timestamp": "0:03",
+      "flags": []
+    },
+    {
+      "spoken": "The venue can take 80 people.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": "0:15",
+      "flags": [
+        {
+          "excerpt": "80",
+          "kind": "number",
+          "pairs": [
+            "eighty/eighteen"
+          ]
+        }
+      ],
+      "pointer": "Listen from 0:15 for the sentence starting \"The venue can take 80 people.\", or ask Tomasz Nowak."
+    },
+    {
+      "spoken": "We have 18 confirmed so far.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": "0:15",
+      "flags": [
+        {
+          "excerpt": "18",
+          "kind": "number",
+          "pairs": [
+            "eighteen/eighty"
+          ]
+        }
+      ],
+      "pointer": "Listen from 0:15 for the sentence starting \"We have 18 confirmed so far.\", or ask Tomasz Nowak."
+    },
+    {
+      "spoken": "OK.",
+      "speaker": "Anna Kowalska",
+      "timestamp": "0:27",
+      "flags": []
+    },
+    {
+      "spoken": "And catering costs £1250 for the day?",
+      "speaker": "Anna Kowalska",
+      "timestamp": "0:27",
+      "flags": [
+        {
+          "excerpt": "£1250",
+          "kind": "number",
+          "pairs": [
+            "fifty/fifteen"
+          ],
+          "alternative": "£12.50"
+        }
+      ],
+      "pointer": "Listen from 0:27 for the sentence starting \"And catering costs £1250 for the…\", or ask Anna Kowalska."
+    },
+    {
+      "spoken": "Yes, it is fixed price.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": "0:34",
+      "flags": []
+    },
+    {
+      "spoken": "They want the deposit by Wednesday.",
+      "speaker": "Tomasz Nowak",
+      "timestamp": "0:34",
+      "flags": [
+        {
+          "excerpt": "Wednesday",
+          "kind": "day"
+        }
+      ],
+      "pointer": "Listen from 0:34 for the sentence starting \"They want the deposit by Wednesday.\", or ask Tomasz Nowak."
+    }
+  ]
+}
