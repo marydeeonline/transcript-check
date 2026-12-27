@@ -1,6 +1,6 @@
 # Roadmap — Skreeve
 
-Small, separate features, built one at a time in this order. Each one should work and be testable on its own before the next starts. Write a short spec for each feature before building it.
+Small, separate features, built one at a time in this order. Each one should work and be testable on its own before the next starts. Write a short spec for each feature before building it. (Exception: Features 2 and 3 are built together as one feature. See below.)
 
 **Benchmark, built up as we go.** Each detection feature (3–7, 14–16) adds its sample cases to a shared benchmark of real transcripts with errors verified against the recording, including accented and non-native speakers. The mission's success measures 6–8 are reported from it.
 
@@ -13,15 +13,22 @@ A page with a text box and a "Check" button. On click, the transcript is shown b
 **Done when:** pasted text appears as numbered lines, blank lines are ignored, and an empty paste shows a friendly message.
 **Status: done** (2026-12-26). All automated checks and Mary's manual check passed.
 
-### 2. Read timestamps and speakers
-Recognise common timestamp formats (`00:14:32`, `14:32`, `[00:14:32]`) and speaker labels (`Sarah:`, `Sarah Jones 00:14:32`) on each line, and show them separately from the spoken text.
-**Done when:** lines with and without timestamps or speakers both display correctly, with tests for each format.
-**Before it's finished:** test with a real Teams or Zoom export. Feature 1's manual check used only a made-up transcript in a meeting-export layout.
+### 2 + 3. Read timestamps and speakers, and flag numbers (built together)
+**Next up.** Features 2 and 3 are built together as one feature, with one spec, one branch and one merge. They depend on each other: the number check has to know which parts of a line are timestamps so that it doesn't flag them, and the first flags give the timestamp and speaker display something real to show. They keep their own numbers so that references to other features stay the same.
 
-### 3. Flag numbers
+**Part A: Read timestamps and speakers (Feature 2).**
+Recognise common timestamp formats (`00:14:32`, `14:32`, `[00:14:32]`) and speaker labels (`Sarah:`, `Sarah Jones 00:14:32`) on each line, and show them separately from the spoken text.
+
+**Part B: Flag numbers (Feature 3).**
 Flag lines containing figures, number words, dates, percentages and amounts, each with a plain-language reason. Reason only, no alternative.
 Numbers in the *-teen* / *-ty* range (13–19 and 30–90, as words or figures, including inside larger amounts such as "15,000" or "£40") get a specific reason that names the sound-alike, e.g. "*Fifteen* and *fifty* sound alike. Check which was said."
-**Done when:** a sample transcript's number lines are flagged, timestamps themselves are not, and every *-teen* / *-ty* number gets the sound-alike reason.
+
+**Done when:**
+- lines with and without timestamps or speakers both display correctly, with tests for each format;
+- a sample transcript's number lines are flagged, and timestamps themselves are not;
+- every *-teen* / *-ty* number gets the sound-alike reason.
+
+**Before it's finished:** test with a real Teams or Zoom export. Feature 1's manual check used only a made-up transcript in a meeting-export layout.
 
 ### 4. Flag negatives
 Flag lines containing negation (*not, no, never, can't, won't, didn't, isn't*…), with a reason explaining how mishearing could reverse the meaning. Reason only.
