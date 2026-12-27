@@ -198,11 +198,40 @@ Transcribers often drop the decimal point when a price is said as "forty fifty",
 
 ### Display
 
-- **R47.** A flagged sentence has a visible marker that doesn't depend on colour alone (e.g. a "Check" label and a border).
+- **R47.** A flagged sentence has a visible marker that doesn't depend on colour alone: a label with its level, *Looks wrong* or *Worth checking* (R52), and a border.
 - **R48.** The words that triggered each flag are highlighted in the sentence, with an underline as well as a colour.
 - **R49.** The flags are listed under the sentence, in order, each with its excerpt and its reason. The "Where to check" pointer is shown **once per sentence**, after its flags, because every flag in a sentence has the same pointer (agreed with Mary, 2026-12-27).
 - **R50.** Every sentence is shown, flagged or not. A "flagged only" view waits for Features 8 and 9.
 - **R51.** Screen readers announce how many flags a sentence has and read each reason.
+
+### Two levels (agreed with Mary, 2026-12-27)
+
+So that the serious flags don't get lost among the rest, every flag has one of two levels.
+
+- **R52.** **Looks wrong**: broken numbers (R43b), and prices that may have lost a decimal point (R42). These are numbers that look as if something has gone wrong in the transcript.
+- **R53.** **Worth checking**: every other flag.
+- **R54.** The wording never says something *is* wrong, only that it *looks* wrong or is worth checking. Reasons stay as they are (*"This number looks broken…"*, *"This could be £40.50…"*).
+- **R55.** A sentence's marker shows its highest level: *Looks wrong* if any of its flags looks wrong, otherwise *Worth checking*. In the list under the sentence, each *Looks wrong* flag is labelled *Looks wrong*. **Change to make next (Mary, 2026-12-27):** when the sentence has only one flag, the label is shown once, on the marker, not again on the flag.
+- **R56.** *Looks wrong* stands out clearly, and not by colour alone:
+  - its label says *Looks wrong*, and the other says *Worth checking*;
+  - its sentence has a thicker border than a *Worth checking* sentence;
+  - its highlighted words have a wavy underline, and *Worth checking* words have a straight one.
+- **R57.** Screen readers hear the level with the flag count, e.g. *"Looks wrong: 1 flag looks wrong, 2 worth checking"*.
+
+### Summary line
+
+- **R58.** A line at the top of the results gives the number of flags at each level, e.g. ***Looks wrong: 3** · Worth checking: 22*.
+- **R59.** After the *Looks wrong* count comes a link to each *Looks wrong* flag, naming its words and sentence number, e.g. *"£,300" (sentence 8)*. Following a link moves to that sentence, for keyboard and screen-reader users too.
+- **R60.** With no *Looks wrong* flags, the line says *Looks wrong: 0* and has no links. With no flags at all, it says so: *Nothing to check: no numbers or dates found.*
+- **R61.** This is a first, small part of Feature 8 (flag summary). Feature 8 still adds a count per type and links to every flagged line.
+
+### Printing and saving as PDF
+
+- **R62.** When the page is printed or saved as a PDF, the labels, highlights and borders stay clearly visible. They don't depend on background colours, which browsers often leave out when printing:
+  - labels print as dark text with a border;
+  - highlighted words keep their underline (wavy or straight);
+  - flagged sentences keep their borders;
+  - background colours are printed where the browser allows it.
 
 ### Real errors used as test cases
 
@@ -242,7 +271,7 @@ The same four number errors appear in **both** of Mary's Google Meet exports, ch
   }
   ```
   A `Line` is now a sentence, not a pasted line. Feature 1's `splitLines` stays as the first step.
-- **C7. `Flag` changes.** Each flag also has `start` and `end` (where the excerpt is in `spoken`) and `pointer` (R44). `alternative` is set only for the price reading (R42). Every flag here has `type: "number"` and `source: "rules"`. Flags from this rule also carry `kind` (number, date, time, day, tuesday-thursday, code or broken) and `pairs` (the sound-alike pairs named, e.g. `fifteen/fifty`), which build the reason and let the tests check it. `specs/tech-stack.md` is updated to match.
+- **C7. `Flag` changes.** Each flag also has `start` and `end` (where the excerpt is in `spoken`) and `pointer` (R44). `alternative` is set only for the price reading (R42). Every flag here has `type: "number"`, `source: "rules"` and a `level` (`"looks-wrong"` or `"worth-checking"`, R52). Flags from this rule also carry `kind` (number, date, time, day, tuesday-thursday, code or broken) and `pairs` (the sound-alike pairs named, e.g. `fifteen/fifty`), which build the reason and let the tests check it. `specs/tech-stack.md` is updated to match.
 - **C8. Lists in one place.** Number words, ordinals, number exceptions, day and month names, never-a-speaker words, sentence abbreviations, price words and code words each sit in one clearly named, editable list.
 - **C9. Performance.** For a 5,000-line transcript, reading, splitting, flagging and displaying take under 2 seconds (success measure 1). Working target: under 1 second.
 - **C10. Test material.**

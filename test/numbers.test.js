@@ -345,3 +345,35 @@ test('3.45 is pure and imports without document or window', () => {
   const { lines } = parseTranscript('We need 16 chairs.');
   assert.deepEqual(flagNumbers(lines), flagNumbers(lines));
 });
+
+// ---------- 3f. Two levels (R52-R54) ----------
+
+test('3.46 broken numbers and prices with a decimal reading look wrong', () => {
+  for (const text of ['It was £,300.', 'It was 1,30 in total.', 'It was £4050.', 'It costs 450 each.']) {
+    assert.equal(only(text).level, 'looks-wrong', text);
+  }
+});
+
+test('3.47 every other flag is worth checking, including codes', () => {
+  for (const text of ['Ring extension 407.', 'Meet in room 115.', 'It was 15.', 'By Friday.', 'On Thursday.',
+    'Due 14/03/2027.', 'At 3pm.', 'It was £15,000.', 'It was £1300.', 'Use the Q3 figures.']) {
+    assert.equal(only(text).level, 'worth-checking', text);
+  }
+});
+
+for (const name of ['google-meet-real-export.txt', 'google-meet-real-export-with-times.txt']) {
+  test(`3.48 in ${name}, three flags look wrong and 22 are worth checking`, async () => {
+    const flags = flagNumbers(parseTranscript(await sample(name)).lines);
+    assert.deepEqual(flags.filter((f) => f.level === 'looks-wrong').map((f) => f.excerpt), ['£,300', '£4050', '1450']);
+    assert.equal(flags.filter((f) => f.level === 'worth-checking').length, 22);
+  });
+}
+
+test('3.49 no reason ever says something is wrong', async () => {
+  for (const name of (await readdir(new URL('../samples/', import.meta.url))).filter((f) => f.endsWith('.txt'))) {
+    for (const flag of flagNumbers(parseTranscript(await sample(name)).lines)) {
+      assert.doesNotMatch(flag.reason, /\b(is|was|are|were) wrong\b/i, flag.reason);
+      assert.ok(['looks-wrong', 'worth-checking'].includes(flag.level), flag.excerpt);
+    }
+  }
+});

@@ -324,6 +324,9 @@ export function flagNumbers(lines) {
       const flag = {
         lineIndex: line.index,
         type: 'number',
+        // Broken numbers and prices that may have lost a decimal point look wrong;
+        // everything else is worth checking (R52, R53).
+        level: found.kind === 'broken' || alternative !== undefined ? 'looks-wrong' : 'worth-checking',
         kind: found.kind,
         pairs: found.pairs,
         excerpt: line.spoken.slice(found.start, found.end),

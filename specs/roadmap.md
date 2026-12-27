@@ -50,7 +50,7 @@ Flag capitalised words that look like names of people, products or organisations
 **Done when:** common false positives (*I*, days, months, sentence starts) are not flagged.
 
 ### 8. Flag summary
-A short summary above the transcript: total flags, a count per type, and links that jump to each flagged line.
+A short summary above the transcript: total flags, a count per type, and links that jump to each flagged line. (A first part is built in Features 2 + 3: a count of *Looks wrong* and *Worth checking* flags, with links to the *Looks wrong* ones.)
 **Done when:** counts match the flags shown and every link jumps to the right line.
 
 ---

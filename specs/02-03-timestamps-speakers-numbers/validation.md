@@ -143,6 +143,10 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | 3.42 | Pointers for all four combinations (time and speaker, time only, speaker only, neither) | wording as in R44; with a time it always says "from" | R44, R46 |
 | 3.43 | In every sample, each sentence with a figure, number word, ordinal or date (hand-written list) | flagged (success measure 2, numbers part) | R29 |
 | 3.44 | 5,000-line transcript: read, split and flag | under 500 ms in Node | C9 |
+| 3.46 | Broken numbers and prices with a decimal reading | `level` is `looks-wrong` | R52 |
+| 3.47 | Every other flag, including codes such as `407` | `level` is `worth-checking` | R53 |
+| 3.48 | Both real exports | `£,300`, `£4050` and `1450` look wrong; the other 22 flags are worth checking | R52, R53 |
+| 3.49 | Every reason | never says "is wrong" or "was wrong" | R54 |
 
 ## 4. Real page — automated (`npm run check:page`)
 
@@ -162,6 +166,11 @@ Feature 1's scenarios stay, updated to expect one item per sentence. Scenario 3.
 | 4.9 | 5,000-line transcript with numbers on many lines | shown with flags in under 2 s (target 1 s) | C9 |
 | 4.10 | Network | no requests other than to the local server | C4 |
 | 4.11 | 320px-wide window with a long flagged sentence | no sideways scrolling | Feature 1 |
+| 4.12 | Paste the export with times | summary line reads *Looks wrong: 3* with links to `£,300` (sentence 8), `£4050` (sentence 19), `1450` (sentence 20), then *Worth checking: 22* | R58, R59 |
+| 4.13 | Follow each summary link | moves to the right sentence and gives it focus | R59 |
+| 4.14 | Sentences with a *Looks wrong* flag | label says *Looks wrong*; thicker border than *Worth checking* sentences; wavy underline on its words | R55, R56 |
+| 4.15 | Text with no numbers | summary says *Nothing to check: no numbers or dates found.* | R60 |
+| 4.16 | Print view (emulated) | labels are dark text with a border; highlights keep their underline; flagged sentences keep their borders | R62 |
 
 ## 5. Flag count report (`npm run count:flags`)
 

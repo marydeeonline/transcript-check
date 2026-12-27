@@ -64,7 +64,9 @@ The constitution changes are already made on this branch: the mission (price exc
 3. **Tests first for reading the transcript.** `test/transcript.test.js` (validation §1). Google Meet cases first, then Teams, Zoom and general layouts. Then write `transcript.js` and `speaker-words.js`. Feature 1's `lines.test.js` must still pass unchanged.
 4. **Tests first for number flags.** `test/numbers.test.js` (validation §3), starting with the four real errors. Then write `rules/numbers.js`, `number-words.js` and `reasons.js`. Order: figures, number words, ordinals, dates and times, days and months, exceptions, *-teen/-ty* reading, prices, codes, broken numbers, pointer.
 5. **Display.** Update `app.js` and `styles.css`.
-6. **Page check.** Add the validation §4 scenarios to `scripts/check-page.js`. Feature 1 scenarios that assumed one item per pasted line are updated to expect one item per sentence.
+5b. **Two levels, summary line and printing** (added 2026-12-27). Tests first for `level` on each flag (validation 3.46–3.49), then the rule, then the page: level labels, borders, underlines, the summary line with links, and print styles.
+5c. **To do next (Mary, 2026-12-27):** when a sentence has only one flag and it looks wrong, show the *Looks wrong* label once (the sentence's marker), not again on the flag in the list. Update R55, add a test, then build it before task group 6.
+6. **Page check.** Add the validation §4 scenarios to `scripts/check-page.js`, including the summary line, levels and print view (4.12–4.16). Feature 1 scenarios that assumed one item per pasted line are updated to expect one item per sentence.
 7. **Flag count report.** Write `scripts/count-flags.js`, run it over `samples/`, record the results in validation §5 and report them to Mary.
 8. **Run everything.** `npm test`, `npm run check:page`, `npm run count:flags`.
 9. **Manual check (Mary).** Validation §6.

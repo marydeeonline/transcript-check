@@ -115,9 +115,21 @@ button:focus-visible {
   border-left: 4px solid transparent;
 }
 
-.line.flagged {
+.line:focus {
+  outline: 3px solid #d35400;
+  outline-offset: 2px;
+}
+
+/* Two levels (R55, R56): different labels, border widths and underlines,
+   not only different colours. */
+.line.worth-checking {
   background: #fff8e1;
   border-left-color: #b26a00;
+}
+
+.line.looks-wrong {
+  background: #fdecea;
+  border-left: 8px solid #a4000f;
 }
 
 .meta {
@@ -146,6 +158,14 @@ mark {
   text-underline-offset: 2px;
 }
 
+mark.looks-wrong {
+  background: #ffc9c9;
+  text-decoration-style: wavy;
+  text-decoration-color: #a4000f;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
 /* The flags under a sentence */
 .flags {
   margin-top: 0.375rem;
@@ -159,7 +179,42 @@ mark {
   font-weight: 700;
   color: #fff;
   background: #8a4f00;
+  border: 2px solid transparent;
   border-radius: 3px;
+}
+
+.marker.looks-wrong {
+  background: #a4000f;
+}
+
+.level-label {
+  padding: 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a4000f;
+  border: 1px solid #a4000f;
+  border-radius: 3px;
+}
+
+/* The line at the top (R58-R60). */
+.summary {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #1a1a1a;
+  border-radius: 4px;
+}
+
+.summary p {
+  margin: 0;
+}
+
+.count-wrong {
+  color: #a4000f;
+}
+
+.summary a:focus-visible {
+  outline: 3px solid #d35400;
+  outline-offset: 2px;
 }
 
 .flags ul {
@@ -178,4 +233,49 @@ mark {
 
 .pointer-label {
   font-weight: 600;
+}
+
+/* Printing and saving as PDF (R62): browsers often leave out background
+   colours, so labels become dark text with a border, and highlights keep
+   their underlines. Backgrounds are kept where the browser allows. */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .marker,
+  .marker.looks-wrong {
+    color: #000;
+    background: #fff;
+    border: 2px solid #000;
+  }
+
+  .marker.looks-wrong {
+    border-width: 3px;
+  }
+
+  .level-label,
+  .count-wrong {
+    color: #000;
+    border-color: #000;
+  }
+
+  mark,
+  mark.looks-wrong {
+    color: #000;
+    text-decoration-color: #000;
+  }
+
+  .line.worth-checking {
+    border-left-color: #000;
+  }
+
+  .line.looks-wrong {
+    border-left-color: #000;
+  }
+
+  .summary {
+    border-color: #000;
+  }
 }

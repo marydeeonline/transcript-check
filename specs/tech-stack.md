@@ -79,6 +79,7 @@ Flag {
   timestamp     // if the sentence has one
   speaker       // if the sentence has one
   source        // "rules" | "ai"
+  level         // "looks-wrong" | "worth-checking": how much it stands out
   kind, pairs   // optional detail a rule may add (e.g. the number rule's "code" kind and its sound-alike pairs)
 }
 ```
