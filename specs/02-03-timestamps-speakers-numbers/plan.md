@@ -74,6 +74,6 @@ The constitution changes are already made on this branch: the mission (price exc
 
 - **Noise.** Flagging every number, date, day and month name will flag many sentences in meetings about schedules and budgets. The real export is almost all numbers, so expect most of its sentences to be flagged. The count report shows how many. Feature 9 (sensitivity setting) is where noise can be reduced.
 - **Sentence splitting.** Transcribers punctuate unreliably. A missing full stop makes one long sentence, and a stray one splits a sentence in two. Neither changes any words, and every number is still flagged. Only the size of the item changes.
-- **Price warning.** The rule (R42) will sometimes name a decimal reading for a real whole-pound price (*£450* → "could also be £4.50"). The wording is hedged, and the reader decides.
+- **Price warning.** The rule (R42) will sometimes name a decimal reading for a real whole-pound price (*£450* → "This could be £4.50, with the decimal point missing"). The wording is hedged, and the reader decides.
 - **Speaker guessing.** The name rules will sometimes miss a real speaker. That's the safe way round: the words stay in the spoken text and are still checked.
 - **Other export formats.** The Teams and Zoom samples are based on layouts these tools are known to produce. A real export from each is the test that counts. Google Meet exports may also contain lines that Mary's sample didn't have, such as a title or date line at the top. Those stay as spoken text (R14) until we see them.

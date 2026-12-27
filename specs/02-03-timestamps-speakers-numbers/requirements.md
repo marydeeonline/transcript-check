@@ -140,18 +140,21 @@ Every flag has a plain-language reason. A reason is built from up to three parts
   - time: *"Times are easily misheard, and a wrong time still reads naturally."*
   - day: *"Days of the week can be misheard."*
   - Tuesday or Thursday: *"Tuesday and Thursday sound alike."*
-  - code (R42): *"Phone numbers, extensions and other codes are easily misheard, and a digit can be dropped."*
+  - code (R43a): *"A digit may be missing, especially if someone said 'double' or 'triple'."*
   - broken number (R43): *"This number looks broken: a digit may be missing."*
-- **R39. *-teen* / *-ty* sound-alike.** When a number, said aloud, contains a *-teen* (13–19) or a round ten (30, 40 … 90), the opening names the pair instead: *"Fifteen and fifty sound alike."* With more than one pair: *"Forty and fourteen sound alike, and so do fifty and fifteen."* Ordinals name the ordinal pair (*"Thirteenth and thirtieth sound alike."*). Code numbers keep the code opening and add the sound-alike sentence after it.
+- **R39. *-teen* / *-ty* sound-alike.** When a number, said aloud, contains a *-teen* (13–19) or a round ten (30, 40 … 90), the opening names the pair instead: *"Fifteen and fifty sound alike."* With more than one pair: *"Forty and fourteen sound alike, and so do fifty and fifteen."* Ordinals name the ordinal pair (*"Thirteenth and thirtieth sound alike."*). Codes with a sound-alike are kept short: *"Fifteen and fifty sound alike, and a digit may be missing. Check the number."*
 - **R40. Day numbers in dates.**
   - **The 13th and the 30th always get the sound-alike pair** (*"Thirteenth and thirtieth sound alike. Check which was said."*), with or without a month, because both are real dates: *"the 13th"*, *"30th of June"*, *"June 30"*, *"thirtieth"*, *30/06/2027*.
   - **The 14th to the 19th get the date opening**, with no pair, when they are a date: next to a month (*"14th of January"*, *14/03/2027*), or on their own after *the* and followed by punctuation, the end of the sentence or *of* (*"by the 14th."*). The *-ty* partners (the 40th … the 90th) can't be dates.
   - Other days of the month (1st–12th, 20th–29th, 31st) get the date opening.
   - A year inside a date gets no pair of its own (*14th of March 2017* has one flag with the date opening).
   - An ordinal that isn't a date (*"the 14th item"*, *"fifteenth place"*) follows R39.
-- **What to check**, at the end: *"Check the figure."* (numbers, codes, broken numbers), *"Check the date."*, *"Check the time."*, *"Check the day."*, or *"Check which was said."* when a sound-alike pair is named.
+- **What to check**, at the end: *"Check the figure."* (numbers, broken numbers), *"Check the number."* (codes), *"Check the date."*, *"Check the time."*, *"Check the day."*, or *"Check which was said."* when a sound-alike pair is named.
 
-Example: *"£4050"* → *"Forty and fourteen sound alike, and so do fifty and fifteen. It could also be £40.50. Check which was said."*
+Examples:
+- *"£4050"* → *"This could be £40.50, with the decimal point missing. Forty and fourteen also sound alike, and so do fifty and fifteen. Check which was said."*
+- *"407"* after *extension* → *"A digit may be missing, especially if someone said 'double' or 'triple'. Check the number."*
+- *"115"* after *room* → *"Fifteen and fifty sound alike, and a digit may be missing. Check the number."*
 
 ### How far the *-teen* / *-ty* rule reaches
 
@@ -168,16 +171,16 @@ Example: *"£4050"* → *"Forty and fourteen sound alike, and so do fifty and fi
 
 Transcribers often drop the decimal point when a price is said as "forty fifty", so *£40.50* becomes *£4050*. Here, and only here, the reason names the other reading. The mission has been updated to allow it.
 
-- **R42a.** A price with no decimal point gets the added warning *"It could also be £40.50."* and the flag's `alternative` is `£40.50`, when all of these are true:
+- **R42a.** A price with no decimal point gets a reason that puts the other reading **first**: *"This could be £40.50, with the decimal point missing."* Any sound-alike pairs follow with *also* (*"Forty and fourteen also sound alike, and so do fifty and fifteen."*), and it ends *"Check which was said."* The flag's `alternative` is `£40.50`. This happens when all of these are true:
   - it has 3 or 4 digits, no comma and no decimal point;
   - it doesn't end in *00* (*£1300* is said "thirteen hundred", not "thirteen pounds");
   - it has a currency sign (*£4050*), **or** it has no currency sign but the same sentence or the one before mentions money: a currency amount or a price word (*price, cost, costs, pay, paid, fee, charge, per person, each, pounds, dollars, euros, pence, quid*). A plain number from 1900 to 2099 with no currency sign is taken as a year and doesn't get this warning.
 - **R42b.** The other reading puts the point before the last two digits (*£4050* → *£40.50*, *£450* → *£4.50*). It uses the currency sign of the number itself, or else of the nearest amount in the same or previous sentence (*1450*, after "The price is £4050 per person", → *£14.50*). With no currency anywhere, there is no sign (*14.50*).
-- **R42c.** The wording is always "could also be", never "should be" or "was". The number in the transcript is never changed.
+- **R42c.** The wording is always "could be", never "should be" or "was". The number in the transcript is never changed.
 
 ### Codes and broken numbers
 
-- **R43a. Codes.** A number straight after a code word (*extension, ext, room, phone, number, code, PIN, reference, ref, account, order, flight*) gets the code opening (R38). It never gets the price warning. The list of code words sits in one place.
+- **R43a. Codes.** A number straight after a code word (*extension, ext, room, phone, number, code, PIN, reference, ref, account, order, flight*) is a code. Its reason is short: *"A digit may be missing, especially if someone said 'double' or 'triple'. Check the number."* With a sound-alike: *"Fifteen and fifty sound alike, and a digit may be missing. Check the number."* A code never gets the price reading. The list of code words sits in one place.
 - **R43b. Broken numbers** get the broken-number opening (R38) instead of the normal one:
   - a currency sign followed directly by a comma or full stop (*£,300*, *$.50*);
   - a number that starts with a comma (*,300*);
@@ -207,9 +210,9 @@ The same four number errors appear in **both** of Mary's Google Meet exports, ch
 
 | Transcript says | Mary said | Must be flagged with | Pointer time (with-times export) |
 |---|---|---|---|
-| `£4050` | £40.50 | price warning naming *£40.50*, plus the forty/fourteen and fifty/fifteen pairs | from 00:00:49 |
-| `1450` | £14.50 | price warning naming *£14.50* (money mentioned in the sentence before), plus the fourteen/forty and fifty/fifteen pairs | from 00:00:49 |
-| `407` (after "extension") | 4407 | code opening: a digit can be dropped | from 00:01:11 |
+| `£4050` | £40.50 | *"This could be £40.50, with the decimal point missing."* first, then the forty/fourteen and fifty/fifteen pairs | from 00:00:49 |
+| `1450` | £14.50 | *"This could be £14.50, with the decimal point missing."* first (money is mentioned in the sentence before), then the fourteen/forty and fifty/fifteen pairs | from 00:00:49 |
+| `407` (after "extension") | 4407 | *"A digit may be missing, especially if someone said 'double' or 'triple'. Check the number."* | from 00:01:11 |
 | `£,300` | £1,300 | broken-number opening: a digit may be missing | from 00:00:30 |
 | `Thomas` / `Tomas` | Tomasz | not caught by this feature: goes to the names feature (roadmap Feature 20) | — |
 
@@ -239,7 +242,7 @@ The same four number errors appear in **both** of Mary's Google Meet exports, ch
   }
   ```
   A `Line` is now a sentence, not a pasted line. Feature 1's `splitLines` stays as the first step.
-- **C7. `Flag` changes.** Each flag also has `start` and `end` (where the excerpt is in `spoken`) and `pointer` (R44). `alternative` is set only for the price reading (R42). Every flag here has `type: "number"` and `source: "rules"`. `specs/tech-stack.md` is updated to match.
+- **C7. `Flag` changes.** Each flag also has `start` and `end` (where the excerpt is in `spoken`) and `pointer` (R44). `alternative` is set only for the price reading (R42). Every flag here has `type: "number"` and `source: "rules"`. Flags from this rule also carry `kind` (number, date, time, day, tuesday-thursday, code or broken) and `pairs` (the sound-alike pairs named, e.g. `fifteen/fifty`), which build the reason and let the tests check it. `specs/tech-stack.md` is updated to match.
 - **C8. Lists in one place.** Number words, ordinals, number exceptions, day and month names, never-a-speaker words, sentence abbreviations, price words and code words each sit in one clearly named, editable list.
 - **C9. Performance.** For a 5,000-line transcript, reading, splitting, flagging and displaying take under 2 seconds (success measure 1). Working target: under 1 second.
 - **C10. Test material.**

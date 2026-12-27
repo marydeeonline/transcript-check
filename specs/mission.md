@@ -41,7 +41,7 @@ The user pastes a transcript and sees a list of high-stakes lines. For each flag
 - **A possible alternative reading, only for some error types:**
   - **Word-boundary and context errors:** a hedged alternative (e.g. "Possibly *in the leaves*?"), because the reader may not think of it on their own.
   - **Numbers, plain negatives, tense and plurals:** a reason only. The tool can't guess what was actually said, and it won't pretend to. The reason may name the sound-alike pair (e.g. "*fifteen* and *fifty* sound alike", "*approve* and *approved* sound alike") so the reader knows what to listen for, but it never says which one was said.
-  - **One exception: prices with no decimal point.** Transcribers often drop the point when a price is said as "forty fifty", so *£40.50* becomes *£4050*. For a price like this, the reason may name the decimal reading as a possibility (e.g. "It could also be *£40.50*."). It never says which one is right, and the transcript is never changed.
+  - **One exception: prices with no decimal point.** Transcribers often drop the point when a price is said as "forty fifty", so *£40.50* becomes *£4050*. For a price like this, the reason may name the decimal reading as a possibility (e.g. "This could be *£40.50*, with the decimal point missing."). It never says which one is right, and the transcript is never changed.
 
 ## Principles
 

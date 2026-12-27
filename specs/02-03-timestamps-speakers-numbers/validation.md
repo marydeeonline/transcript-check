@@ -75,9 +75,9 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 
 | # | Sentence | Expected | Req |
 |---|---|---|---|
-| 3.1 | `The price is £4050 per person.` | `£4050` flagged; reason names forty/fourteen and fifty/fifteen and says *"It could also be £40.50."*; `alternative` is `£40.50` | R39, R41a, R42 |
-| 3.2 | `Last year it was 1450.` (after 3.1) | `1450` flagged; reason names fourteen/forty and fifty/fifteen and says *"It could also be £14.50."*; `alternative` is `£14.50` | R41a, R42a, R42b |
-| 3.3 | `If you can't get in ring extension 407, one more thing.` | `407` flagged with the code opening (*"a digit can be dropped"*); no price warning; `one more thing` not flagged | R43a, R35 |
+| 3.1 | `The price is £4050 per person.` | `£4050` flagged; reason starts *"This could be £40.50, with the decimal point missing."* then names forty/fourteen and fifty/fifteen with *also*; `alternative` is `£40.50` | R39, R41a, R42 |
+| 3.2 | `Last year it was 1450.` (after 3.1) | `1450` flagged; reason starts *"This could be £14.50, with the decimal point missing."* then names fourteen/forty and fifty/fifteen with *also*; `alternative` is `£14.50` | R41a, R42a, R42b |
+| 3.3 | `If you can't get in ring extension 407, one more thing.` | `407` flagged: *"A digit may be missing, especially if someone said 'double' or 'triple'. Check the number."*; no price warning; `one more thing` not flagged | R43a, R35 |
 | 3.4 | `If it's more than£,300, it goes to Thomas.` | `£,300` flagged with the broken-number opening (*"a digit may be missing"*) | R43b |
 | 3.4a | Pointers for 3.1–3.4 in the export with times | *"Listen from 00:00:49 …"* for `£4050` and `1450`, *"from 00:01:11"* for `407`, *"from 00:00:30"* for `£,300`, each quoting its sentence start and naming Mary Dee | R44 |
 | 3.5 | Every flag in both real exports | matches the expected-results file for that export (excerpt, reason, pointer) | all |
@@ -110,7 +110,7 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | 3.22 | `42`, `forty-two`, `45`, `£1.5m`, `4.15`, `2026` | number opening, "Check the figure." | R38, R41 |
 | 3.23 | `15`, `£15,000`, `15k`, `115`, `£40`, `forty thousand`, `£1,300`, `1950`, `2030` | names the right pair(s), "Check which was said." | R39, R41a |
 | 3.24 | `£13.50`, `14:30` | both pairs named | R41a |
-| 3.25 | `room 115` | code opening, plus the fifteen/fifty pair | R39, R43a |
+| 3.25 | `room 115` | *"Fifteen and fifty sound alike, and a digit may be missing. Check the number."* | R39, R43a |
 | 3.26 | `the 13th`, `the 30th`, `30th of June`, `June 30`, `thirteenth of May`, `30/06/2027` | thirteenth/thirtieth pair | R40 |
 | 3.27 | `14th of January`, `the 19th.`, `by the 14th of`, `14/03/2027`, `14th of March 2017` | date opening, no pair | R40 |
 | 3.27a | `the 3rd of March`, `21st of May` | date opening | R40 |
@@ -131,7 +131,7 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | 3.35 | `It costs 450 each.` | yes, *4.50* (no currency sign) | R42a, R42b |
 | 3.36 | `We had 450 replies.` with no money in it or the sentence before | no | R42a |
 | 3.37 | `The price went up in 2019.` | no (year) | R42a |
-| 3.38 | Every price warning | says "could also be", never "should be" or "was" | R42c |
+| 3.38 | Every price reason | starts *"This could be …, with the decimal point missing."*; never "should be" or "was" | R42a, R42c |
 
 ### 3e. Every flag
 
