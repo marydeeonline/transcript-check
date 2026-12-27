@@ -88,8 +88,9 @@ Decisions agreed with Mary on 2026-12-27 are built in. Points still open are lis
 - **R22.** These are **not** sentence ends:
   - a full stop between digits: decimal points, times and dates (*£40.50*, *1.5m*, *3.30pm*, *14.03.2027*). They have no space after them, so they never split;
   - a full stop followed by a lower-case letter (*"e.g. the venue"*);
-  - common abbreviations (*Mr, Mrs, Ms, Dr, Prof, St, No, vs, etc, e.g, i.e, approx, ext, Ltd, Inc*, the short month names) and single capital initials (*J. Smith*). The list sits in one place where it can be edited.
-- **R23. No words change.** Each sentence is an exact piece of the original text, punctuation included. Only the spaces *between* sentences are left out. Putting the sentences of a paragraph back together, with a space between each, gives back the original paragraph.
+  - common abbreviations (*Mr, Mrs, Ms, Dr, Prof, St, vs, etc, e.g, i.e, approx, ext, Ltd, Inc*, the short month names) and single capital initials (*J. Smith*). The list sits in one place where it can be edited.
+  - *No.* before a number (*"item No. 5"*). Anywhere else *No.* is an answer and does end a sentence (*"No. We can't."*).
+- **R23. No words change.** Each sentence is an exact piece of the original text, punctuation included. Only the spaces *between* sentences are left out. Putting the sentences of a paragraph back together, with the spaces that were between them, gives back the original paragraph exactly. (In the samples that is always a single space.)
 - **R24.** A line with no sentence ending is one sentence. A missing space after a full stop (*"now.The"*) is not split.
 
 ### Display

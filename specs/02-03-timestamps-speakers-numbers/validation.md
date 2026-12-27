@@ -58,12 +58,13 @@ All tests must pass before the feature is called done. §5 is a report, not a pa
 | 2.2 | `The price is £40.50 each. It was 1.5m last year.` | 2 sentences; no split inside `£40.50` or `1.5m` | R22 |
 | 2.3 | `We start at 3.30pm. Then lunch.` | 2 sentences | R22 |
 | 2.4 | `Dr. Shah agreed, e.g. the venue. Mr. Nowak didn't.` | 2 sentences (after `venue.`) | R22 |
+| 2.4a | `No. We can't.` and `It is item No. 5 on the list.` | 2 sentences; 1 sentence | R22 |
 | 2.5 | `Is it done? Yes! Great…  Thanks.` | 4 sentences | R21 |
 | 2.6 | `He said "fine." Then left.` | 2 sentences; the closing quote stays with the first | R21 |
 | 2.7 | `approved 15. 17 of those were late.` | 2 sentences (a digit starts a sentence) | R21 |
 | 2.8 | `It's now.The end` | 1 sentence (no space) | R24 |
 | 2.9 | A line with no full stop | 1 sentence | R24 |
-| 2.10 | Every sample paragraph | joining its sentences with single spaces gives the original paragraph back exactly | R23 |
+| 2.10 | Every sample paragraph | splits into exactly the sentences in `samples/expected/`, and joining them with the spaces between them gives the original paragraph back | R23 |
 | 2.11 | Inner spacing `we  can't   do it.` | kept exactly | R23, R28 |
 
 ## 3. Number flags — unit tests
